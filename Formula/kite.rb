@@ -45,7 +45,7 @@ class Kite < Formula
       Pair a phone with:
         kite pair
       Homebrew does not restart services on upgrade. After brew upgrade kite, run:
-        brew services restart kite
+        kite restart
     EOS
   end
 
