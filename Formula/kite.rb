@@ -1,8 +1,9 @@
+# Kite's Release workflow sets the url and sha256 of Kite and of claude-agent-sdk.
 class Kite < Formula
   desc "Mac daemon that lets the Kite Android app drive Claude Code"
   homepage "https://github.com/zhan9san/kite"
-  url "https://github.com/zhan9san/kite/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "bf439b8b2cec2511b50a62272a7967e9af9af906ea3d8dc9197a725c4830966a"
+  url "https://github.com/zhan9san/kite/releases/download/v0.2.7/kite-daemon.tar.gz"
+  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "MIT"
 
   depends_on :macos
@@ -21,19 +22,22 @@ class Kite < Formula
     end
   end
 
+  # Anthropic's own license applies to the SDK, so it comes from Anthropic's npm package
+  # rather than inside Kite's download. It has no Claude Code in it: Kite runs your own claude.
+  resource "claude-agent-sdk" do
+    url "https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.353.tgz"
+    sha256 "527dc148ac115408d8cfbeb6228251c518fe079b40c90867eac312afda347106"
+  end
+
   def install
-    node = buildpath/"node"
-    resource("node").stage { node.install Dir["*"] }
-    ENV.prepend_path "PATH", node/"bin"
-    cd "daemon" do
-      # --omit=optional skips the Claude Code binary bundled with the SDK: Kite runs your own claude.
-      system "npm", "ci", "--omit=optional", "--ignore-scripts"
-      system "npm", "run", "build"
-      system "npm", "prune", "--omit=dev", "--omit=optional"
-      libexec.install "package.json", "dist", "node_modules"
+    libexec.install "package.json", "dist", "node_modules"
+    resource("claude-agent-sdk").stage do
+      (libexec/"node_modules/@anthropic-ai/claude-agent-sdk").install Dir["*"]
     end
-    (libexec/"bin").install node/"bin/node"
-    (libexec/"node").install node/"LICENSE"
+    resource("node").stage do
+      (libexec/"bin").install "bin/node"
+      (libexec/"node").install "LICENSE"
+    end
     (bin/"kite").write <<~SH
       #!/bin/sh
       exec "#{opt_libexec}/bin/node" "#{opt_libexec}/dist/cli.js" "$@"
