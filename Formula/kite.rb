@@ -38,9 +38,16 @@ class Kite < Formula
       (libexec/"bin").install "bin/node"
       (libexec/"node").install "LICENSE"
     end
+    # macOS asks for permissions in the name of the program launchd runs, so the
+    # daemon starts through Kite.app instead of node. 0.2.7 and earlier have no Kite.app.
+    daemon = ""
+    if File.directory?("Kite.app")
+      prefix.install "Kite.app"
+      daemon = %Q([ "$1" = daemon ] && exec "#{opt_prefix}/Kite.app/Contents/MacOS/Kite" "$@"\n)
+    end
     (bin/"kite").write <<~SH
       #!/bin/sh
-      exec "#{opt_libexec}/bin/node" "#{opt_libexec}/dist/cli.js" "$@"
+      #{daemon}exec "#{opt_libexec}/bin/node" "#{opt_libexec}/dist/cli.js" "$@"
     SH
   end
 
