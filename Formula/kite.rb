@@ -2,8 +2,8 @@
 class Kite < Formula
   desc "Mac daemon that lets the Kite Android app drive Claude Code"
   homepage "https://github.com/zhan9san/kite"
-  url "https://github.com/zhan9san/kite/releases/download/v0.2.8/kite-daemon.tar.gz"
-  sha256 "9af3f55c261596a5ded1dd725626d9e223cdbd46f9e1d57941e19e6be6c1b316"
+  url "https://github.com/zhan9san/kite/releases/download/v0.2.9/kite-daemon.tar.gz"
+  sha256 "db8832603e484f75980b7946a1cfb371e0460ad82a7718a1ef01fe7f16488308"
   license "MIT"
 
   depends_on :macos
@@ -25,8 +25,8 @@ class Kite < Formula
   # Anthropic's own license applies to the SDK, so it comes from Anthropic's npm package
   # rather than inside Kite's download. It has no Claude Code in it: Kite runs your own claude.
   resource "claude-agent-sdk" do
-    url "https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.353.tgz"
-    sha256 "527dc148ac115408d8cfbeb6228251c518fe079b40c90867eac312afda347106"
+    url "https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.358.tgz"
+    sha256 "9225dc5d70c085f74387293744311aef768bfc2864135832b9dba672921de782"
   end
 
   def install
