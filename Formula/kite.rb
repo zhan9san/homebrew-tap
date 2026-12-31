@@ -2,8 +2,8 @@
 class Kite < Formula
   desc "Mac daemon that lets the Kite Android app drive Claude Code"
   homepage "https://github.com/zhan9san/kite"
-  url "https://github.com/zhan9san/kite/releases/download/v0.2.10/kite-daemon.tar.gz"
-  sha256 "06d9db81a0fcda195648e5811befe549d5968f866cb04f3a4ab7353dc86f4efd"
+  url "https://github.com/zhan9san/kite/releases/download/v0.2.11/kite-daemon.tar.gz"
+  sha256 "d8828124c5f168436b05efccc50fee4c8834cfd0cdfbfdde8177c67803ab592b"
   license "MIT"
 
   depends_on :macos
